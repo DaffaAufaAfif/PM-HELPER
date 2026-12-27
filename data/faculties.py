@@ -1,4 +1,4 @@
-"""Data lengkap 8 Fakultas dan 54 Prodi ITS (S1 & D4) dengan penjelasan awam untuk siswa SMA."""
+"""Data resmi 8 Fakultas dan 56 Prodi ITS (47 S1 + 9 D4) TA 2027/2028 dengan penjelasan awam untuk siswa SMA."""
 
 from __future__ import annotations
 
@@ -11,25 +11,26 @@ INTERESTS: list[dict[str, str]] = [
     {"id": "bangunan", "label": "🏗️ Bangunan & Bumi", "query": "bangunan"},
     {"id": "pabrik", "label": "🏭 Pabrik & Energi", "query": "pabrik"},
     {"id": "dokter", "label": "🩺 Dokter & Medis", "query": "medis"},
+    {"id": "riset", "label": "🧪 Sains & Riset", "query": "riset"},
     {"id": "vokasi", "label": "🔧 Praktik D4", "query": "vokasi"},
 ]
 
 PRESENTER_TIPS: list[tuple[str, str]] = [
     (
         "Buka dengan gambaran besar",
-        "ITS punya **8 fakultas** (7 fakultas S1 + 1 Fakultas Vokasi D4) dari sains, teknik, IT, kelautan, desain, bisnis, sampai kedokteran.",
+        "ITS punya **8 fakultas** dengan **56 prodi resmi (47 S1 + 9 D4 Vokasi)**—mulai dari sains, teknik, IT, kelautan, desain, bisnis, sampai kedokteran.",
     ),
     (
         "Jelaskan lewat kelompok inti",
         "Sebutkan *nama fakultas → kelompok besarnya → 2–3 contoh prodi* sesuai minat audiens (jangan dibaca semua seperti daftar belanja).",
     ),
     (
-        "Gunakan kotak Pembeda Cepat saat Q&A",
-        "Buka bagian **Pembeda Cepat** hanya ketika siswa menanyakan prodi yang mirip (misal *Informatika vs SI vs TI* atau *Perkapalan vs Kelautan*).",
+        "Pakai kartu Pembeda Cepat saat Q&A",
+        "Di halaman setiap fakultas, kotak **Pembeda Cepat** sudah tampil langsung di atas daftar prodi agar mudah menjelaskan prodi mirip (mis. *Informatika vs SI vs TI* atau *Biologi vs Bioteknologi*).",
     ),
     (
-        "Pakai analogi sehari-hari",
-        "Klik jurusan yang ditanyakan siswa untuk langsung membaca bagian **Bayanginnya Gini** agar siswa SMA langsung kebayang kerja nyatanya.",
+        "Pakai analogi & info SNBP seperlunya",
+        "Buka jurusan yang ditanyakan siswa untuk membaca bagian **Bayanginnya Gini** sekaligus mengecek **Mapel Pendukung SNBP** dan catatan khusus seperti portofolio desain atau *joint degree*.",
     ),
 ]
 
@@ -37,30 +38,35 @@ FACULTIES: list[dict] = [
     {
         "id": "fsad",
         "code": "FSAD",
+        "aliases": ["fsad", "scientics"],
         "emoji": "🔬",
-        "tagline": "Sains Alam, Matematika & Data",
+        "tagline": "Sains Alam, Bioteknologi & Data",
         "nick": "SCIENTICS",
         "name": "Fakultas Sains dan Analitika Data",
-        "meta": "6 Dept • 8 Prodi S1",
-        "color": "#0284c7",
-        "summary": "Fondasi ilmu alam (lab), matematika, olah data, dan aktuaria.",
+        "meta": "6 Dept • 9 Prodi S1",
+        "color": "#0369A1",
+        "summary": "Fondasi ilmu alam (lab), bioteknologi, matematika, olah data, dan sains aktuaria.",
         "pitch": (
-            "Kalau kalian suka sains murni, hitung-hitungan, atau pengolahan data, FSAD rumah kalian. "
-            "Intinya di sini cuma dibagi 2: ilmu alam (Fisika, Kimia, Biologi) dan matematika & data "
-            "(Matematika, Statistika, Sains Data, Aktuaria)."
+            "Kalau kalian suka sains murni, riset lab, hitung-hitungan, atau pengolahan data, FSAD rumah kalian. "
+            "Intinya dibagi 2: ilmu alam & hayati (Fisika, Kimia, Sains Analitik, Biologi, Bioteknologi) "
+            "serta matematika & data (Matematika, Statistika, Sains Data, Sains Aktuaria)."
         ),
         "diff": (
-            "Statistika kuat di metode & teori analisis data → Sains Data kuat di coding & big data → "
-            "Aktuaria khusus menghitung risiko & keuangan/asuransi."
+            "Biologi mempelajari makhluk hidup & ekosistem secara luas → Bioteknologi fokus merekayasa sel/mikroba/enzim "
+            "jadi produk pangan, obat, & energi. Statistika kuat di metode & teori analisis data → Sains Data kuat di "
+            "coding & big data → Sains Aktuaria khusus menghitung risiko & keuangan/asuransi."
         ),
-        "tags": ["sains", "data", "matematika", "keuangan"],
+        "tags": ["sains", "data", "matematika", "keuangan", "riset"],
         "groups": [
             {
                 "title": "A. Sains Alam (Lab & Fenomena)",
                 "items": [
                     {
                         "name": "Fisika",
+                        "jenjang": "S1",
                         "dept": "Dept. Fisika",
+                        "mapel_snbp": "Fisika",
+                        "note": "",
                         "desc": "Mempelajari hukum alam, energi, material, optik, sampai instrumentasi fisika untuk riset maupun industri.",
                         "awam": (
                             "Jurusan ini membongkar 'cara kerja alam semesta'—mulai dari listrik, cahaya, panas, "
@@ -77,11 +83,14 @@ FACULTIES: list[dict] = [
                         ],
                         "cocok": "Kamu yang penasaran 'kenapa sih ini bisa bekerja?' dan suka Fisika serta eksperimen lab.",
                         "karier": "Peneliti (BRIN/industri), engineer energi & semikonduktor, ahli alat ukur medis/industri, dosen.",
-                        "kw": "energi optik lab alam riset laser semikonduktor",
+                        "kw": "energi optik lab alam riset laser semikonduktor sains",
                     },
                     {
                         "name": "Kimia",
+                        "jenjang": "S1",
                         "dept": "Dept. Kimia",
+                        "mapel_snbp": "Kimia, Matematika",
+                        "note": "",
                         "desc": "Mengolah dan merekayasa zat/molekul untuk farmasi, energi, material baru, dan analisis bahan.",
                         "awam": (
                             "Belajar meracik, menguji, dan menciptakan zat baru di laboratorium—mulai dari bahan obat, "
@@ -98,11 +107,14 @@ FACULTIES: list[dict] = [
                         ],
                         "cocok": "Kamu yang betah praktik di lab kimia, teliti, dan suka eksperimen mencampur/menguji bahan.",
                         "karier": "R&D perusahaan kosmetik/farmasi/makanan, analis lab, Quality Control (QC), peneliti.",
-                        "kw": "molekul zat farmasi lab skincare obat kosmetik",
+                        "kw": "molekul zat farmasi lab skincare obat kosmetik riset sains",
                     },
                     {
-                        "name": "Sains Analitik & Instrumentasi Kimia",
+                        "name": "Sains Analitik dan Instrumentasi Kimia",
+                        "jenjang": "S1",
                         "dept": "Dept. Kimia",
+                        "mapel_snbp": "Kimia, Matematika",
+                        "note": "",
                         "desc": "Versi lebih spesifik dari Kimia—fokus ke alat uji canggih (instrumentasi lab) untuk menganalisis kandungan bahan secara presisi.",
                         "awam": (
                             "Ini cabang Kimia yang fokus jadi 'detektif kandungan zat' menggunakan mesin-mesin lab "
@@ -119,28 +131,55 @@ FACULTIES: list[dict] = [
                         ],
                         "cocok": "Kamu yang suka Kimia, teliti banget terhadap detail, dan tertarik sama alat-alat lab canggih.",
                         "karier": "Analis BPOM/forensik, spesialis Quality Assurance (QA) & lab industri, teknisi instrumen lab.",
-                        "kw": "alat uji analisis lab kimia bpom forensik qc",
+                        "kw": "saik alat uji analisis lab kimia bpom forensik qc halal riset sains",
                     },
                     {
                         "name": "Biologi",
+                        "jenjang": "S1",
                         "dept": "Dept. Biologi",
-                        "desc": "Mempelajari makhluk hidup, bioteknologi, mikrobiologi, dan ekologi untuk pangan, kesehatan, dan lingkungan.",
+                        "mapel_snbp": "Biologi",
+                        "note": "",
+                        "desc": "Mempelajari makhluk hidup, mikrobiologi, dan ekologi untuk pangan, kesehatan, dan lingkungan.",
                         "awam": (
                             "Bukan cuma menghafal nama latin tumbuhan/hewan! Di ITS, Biologi banyak memanfaatkan "
                             "bakteri, jamur, dan makhluk hidup untuk solusi pangan, obat, serta penyelamatan lingkungan."
                         ),
                         "analogi": (
-                            "Misalnya pakai mikroba khusus untuk mengurai tumpahan minyak di laut, atau rekayasa kultur "
-                            "jaringan biar bibit tanaman pangan lebih tahan hama."
+                            "Misalnya pakai mikroba khusus untuk mengurai tumpahan minyak di laut, atau meneliti "
+                            "ekosistem hutan mangrove supaya tetap lestari dan menjaga pantai."
                         ),
                         "belajar": [
-                            "Mikrobiologi & bioteknologi (memanfaatkan bakteri/enzim)",
+                            "Mikrobiologi, fisiologi, dan keanekaragaman makhluk hidup",
                             "Ekologi & konservasi lingkungan (hutan, laut, keanekaragaman hayati)",
                             "Genetika dan biologi molekuler untuk kesehatan & pangan",
                         ],
                         "cocok": "Kamu yang suka Biologi, peduli lingkungan, dan tertarik riset makhluk hidup di lab maupun alam.",
-                        "karier": "Ahli bioteknologi, peneliti pangan/kesehatan, konsultan lingkungan (AMDAL), konservasionis.",
-                        "kw": "bioteknologi mikrobiologi lingkungan alam genetika",
+                        "karier": "Peneliti pangan/kesehatan/konservasi, konsultan lingkungan (AMDAL), analis laboratorium hayati.",
+                        "kw": "mikrobiologi lingkungan alam genetika hayati riset sains",
+                    },
+                    {
+                        "name": "Bioteknologi",
+                        "jenjang": "S1",
+                        "dept": "Dept. Biologi",
+                        "mapel_snbp": "Biologi",
+                        "note": "",
+                        "desc": "Merekayasa organisme, sel, mikroba, dan enzim untuk menghasilkan produk pangan, obat/biofarmasi, energi hayati, dan solusi lingkungan.",
+                        "awam": (
+                            "Kalau Biologi memahami cara kerja makhluk hidup, Bioteknologi langsung memanfaatkannya "
+                            "sebagai 'pabrik mini'—merekayasa bakteri, jamur, atau sel untuk bikin vaksin, bahan makanan sehat, atau bioetanol."
+                        ),
+                        "analogi": (
+                            "Insulin buat pasien diabetes sekarang diproduksi lewat bakteri yang direkayasa genetikanya, "
+                            "dan tempe/yogurt modern dikembangkan dengan fermentasi presisi—itulah arena main Bioteknologi!"
+                        ),
+                        "belajar": [
+                            "Rekayasa genetika, biologi molekuler, dan kultur jaringan/sel",
+                            "Teknologi fermentasi dan pemanfaatan mikroba/enzim untuk industri",
+                            "Aplikasi bioteknologi di bidang pangan, biofarmasi, dan energi ramah lingkungan",
+                        ],
+                        "cocok": "Kamu yang suka Biologi tapi ingin langsung mengubah ilmu hayati jadi produk inovasi obat, pangan, atau energi.",
+                        "karier": "Ahli Bioteknologi, R&D biofarmasi/vaksin/pangan, Bioengineer industri, peneliti BRIN/startup biotech.",
+                        "kw": "bioteknologi biotech genetika mikroba enzim vaksin biofarmasi pangan riset sains",
                     },
                 ],
             },
@@ -149,7 +188,10 @@ FACULTIES: list[dict] = [
                 "items": [
                     {
                         "name": "Matematika",
+                        "jenjang": "S1",
                         "dept": "Dept. Matematika",
+                        "mapel_snbp": "Matematika Tingkat Lanjut",
+                        "note": "",
                         "desc": "Belajar logika, pemodelan masalah nyata ke bentuk matematis, optimasi, dan komputasi.",
                         "awam": (
                             "Mengubah masalah dunia nyata (seperti macet, rute kurir, atau prediksi wabah) menjadi rumus "
@@ -166,11 +208,14 @@ FACULTIES: list[dict] = [
                         ],
                         "cocok": "Kamu yang suka berpikir logis, menikmati tantangan teka-teki angka, dan suka memecahkan masalah.",
                         "karier": "Data Analyst, Quantitative Analyst (perbankan), Operations Research, Software/AI Engineer.",
-                        "kw": "logika hitung komputasi optimasi rumus",
+                        "kw": "logika hitung komputasi optimasi rumus riset sains",
                     },
                     {
                         "name": "Statistika",
+                        "jenjang": "S1",
                         "dept": "Dept. Statistika",
+                        "mapel_snbp": "Matematika Tingkat Lanjut",
+                        "note": "",
                         "desc": "Mengumpulkan, mengolah, dan menarik kesimpulan dari data untuk pengambilan keputusan.",
                         "awam": (
                             "Belajar cara membaca pola dari sekumpulan data dan angka supaya perusahaan atau pemerintah "
@@ -187,11 +232,14 @@ FACULTIES: list[dict] = [
                         ],
                         "cocok": "Kamu yang suka angka, teliti membaca grafik/tabel, dan senang mencari fakta di balik data.",
                         "karier": "Statistician (BPS/lembaga riset), Market Researcher, Business/Data Analyst, Risk Analyst.",
-                        "kw": "data survei analisis grafik quick count",
+                        "kw": "data survei analisis grafik quick count riset",
                     },
                     {
                         "name": "Sains Data",
+                        "jenjang": "S1",
                         "dept": "Dept. Statistika",
+                        "mapel_snbp": "Matematika Tingkat Lanjut",
+                        "note": "",
                         "desc": "Fokus mengolah big data menggunakan statistik + pemrograman + machine learning (calon Data Scientist).",
                         "awam": (
                             "Gabungan antara Statistika dan Coding untuk mengolah data super banyak (jutaan baris) "
@@ -211,8 +259,11 @@ FACULTIES: list[dict] = [
                         "kw": "big data ai coding machine learning python",
                     },
                     {
-                        "name": "Aktuaria",
+                        "name": "Sains Aktuaria",
+                        "jenjang": "S1",
                         "dept": "Dept. Aktuaria",
+                        "mapel_snbp": "Matematika Tingkat Lanjut",
+                        "note": "",
                         "desc": '"Matematikanya dunia keuangan & asuransi"—menghitung risiko finansial, premi asuransi, dana pensiun, dan risiko bencana.',
                         "awam": (
                             "Jurusan 'peramal risiko keuangan' pakai matematika dan peluang. Lulusannya menentukan "
@@ -229,7 +280,7 @@ FACULTIES: list[dict] = [
                         ],
                         "cocok": "Kamu yang jago Matematika, tertarik dunia keuangan/bank/asuransi, dan mengincar profesi bergaji tinggi.",
                         "karier": "Aktuaris (profesi bersertifikasi khusus), Risk Manager perbankan, Analis Investasi, Konsultan Keuangan.",
-                        "kw": "asuransi keuangan finansial risiko bank uang",
+                        "kw": "aktuaria asuransi keuangan finansial risiko bank uang",
                     },
                 ],
             },
@@ -238,12 +289,13 @@ FACULTIES: list[dict] = [
     {
         "id": "ftirs",
         "code": "FTIRS",
+        "aliases": ["ftirs", "indsys"],
         "emoji": "⚙️",
         "tagline": "Mesin, Pabrik, Energi & Industri",
         "nick": "INDSYS",
         "name": "Fakultas Teknologi Industri dan Rekayasa Sistem",
         "meta": "5 Dept • 7 Prodi S1",
-        "color": "#dc2626",
+        "color": "#B91C1C",
         "summary": "Segala hal yang bikin pabrik & industri berjalan efisien, aman, dan maju.",
         "pitch": (
             "Bayangkan sebuah pabrik modern. Semua yang bikin pabrik itu jalan ada di FTIRS! "
@@ -260,7 +312,10 @@ FACULTIES: list[dict] = [
                 "items": [
                     {
                         "name": "Teknik Kimia",
+                        "jenjang": "S1",
                         "dept": "Dept. Teknik Kimia",
+                        "mapel_snbp": "Kimia, Matematika",
+                        "note": "",
                         "desc": "Merancang proses pabrik untuk mengubah bahan mentah jadi produk jadi berskala besar (BBM, pupuk, plastik, kosmetik).",
                         "awam": (
                             "Kalau Kimia murni bikin resep di gelas ukur lab, Teknik Kimia merancang pabrik raksasanya "
@@ -281,7 +336,10 @@ FACULTIES: list[dict] = [
                     },
                     {
                         "name": "Teknik Pangan",
+                        "jenjang": "S1",
                         "dept": "Dept. Teknik Kimia",
+                        "mapel_snbp": "Kimia, Biologi",
+                        "note": "",
                         "desc": "Merancang proses produksi, pengawetan, keamanan (food safety), dan inovasi produk pangan skala industri.",
                         "awam": (
                             "Belajar teknologi di balik makanan dan minuman kemasan—gimana cara memproduksi, mengemas, "
@@ -301,8 +359,11 @@ FACULTIES: list[dict] = [
                         "kw": "makanan minuman food safety pabrik kuliner gizi",
                     },
                     {
-                        "name": "Teknik Material & Metalurgi",
-                        "dept": "Dept. Teknik Material & Metalurgi",
+                        "name": "Teknik Material",
+                        "jenjang": "S1",
+                        "dept": "Dept. Teknik Material dan Metalurgi",
+                        "mapel_snbp": "Fisika",
+                        "note": "",
                         "desc": "Memilih, menguji, dan menciptakan bahan/logam/polimer/komposit (bodi pesawat, baterai, logam tahan karat).",
                         "awam": (
                             "Belajar tentang 'bahan pembuat segala benda'—mulai dari logam, plastik super kuat, keramik, "
@@ -319,7 +380,7 @@ FACULTIES: list[dict] = [
                         ],
                         "cocok": "Kamu yang penasaran sama bahan pembuat gadget, pesawat, mobil listrik, atau industri tambang.",
                         "karier": "Metallurgist (tambang/smelter), Material/Corrosion Engineer (migas & otomotif), R&D baterai & manufaktur.",
-                        "kw": "logam baterai bahan komposit tambang smelter karat",
+                        "kw": "metalurgi logam baterai bahan komposit tambang smelter karat pabrik",
                     },
                 ],
             },
@@ -328,7 +389,10 @@ FACULTIES: list[dict] = [
                 "items": [
                     {
                         "name": "Teknik Mesin",
+                        "jenjang": "S1",
                         "dept": "Dept. Teknik Mesin",
+                        "mapel_snbp": "Fisika, Matematika",
+                        "note": "",
                         "desc": "Merancang dan mengoptimalkan mesin, otomotif, pembangkit energi, hingga manufaktur.",
                         "awam": (
                             "Bukan bengkel servis motor! Teknik Mesin belajar merancang segala sesuatu yang bergerak "
@@ -345,11 +409,14 @@ FACULTIES: list[dict] = [
                         ],
                         "cocok": "Kamu yang suka Fisika mekanika, penasaran sama cara kerja kendaraan/mesin, dan suka merancang alat.",
                         "karier": "Mechanical Engineer (otomotif, alat berat, migas, pembangkit listrik), Product Designer, Maintenance Manager.",
-                        "kw": "otomotif mobil motor manufaktur energi mesin",
+                        "kw": "otomotif mobil motor manufaktur energi mesin pabrik",
                     },
                     {
                         "name": "Rekayasa Keselamatan Proses",
+                        "jenjang": "S1",
                         "dept": "Dept. Teknik Mesin",
+                        "mapel_snbp": "Fisika",
+                        "note": "",
                         "desc": "Merancang sistem keamanan & manajemen risiko di industri berisiko tinggi (kilang minyak, petrokimia) agar bebas kecelakaan.",
                         "awam": (
                             "Jurusan spesialis 'pelindung nyawa & aset' di pabrik berisiko tinggi seperti kilang minyak "
@@ -366,11 +433,14 @@ FACULTIES: list[dict] = [
                         ],
                         "cocok": "Kamu yang teliti, peduli keselamatan, dan tertarik kerja di sektor migas, tambang, atau pabrik besar.",
                         "karier": "Process Safety Engineer, HSE (Health, Safety & Environment) Specialist di perusahaan migas & manufaktur.",
-                        "kw": "k3 safety hse kilang minyak risiko kecelakaan",
+                        "kw": "k3 safety hse kilang minyak risiko kecelakaan pabrik",
                     },
                     {
                         "name": "Teknik Fisika",
+                        "jenjang": "S1",
                         "dept": "Dept. Teknik Fisika",
+                        "mapel_snbp": "Fisika, Matematika",
+                        "note": "",
                         "desc": "Jembatan fisika ke rekayasa praktis—fokus pada sensor/instrumentasi industri, akustik/pencahayaan bangunan, energi terbarukan, dan kontrol otomatis.",
                         "awam": (
                             "Jurusan teknik yang paling serba bisa: memakai ilmu fisika untuk bikin sensor pintar, "
@@ -387,7 +457,7 @@ FACULTIES: list[dict] = [
                         ],
                         "cocok": "Kamu yang suka Fisika terapan tapi pengen ruang lingkup luas—bisa masuk pabrik, energi, maupun smart building.",
                         "karier": "Instrumentation & Control Engineer, Energy Auditor, Acoustic/Building Engineer, Automation Specialist.",
-                        "kw": "sensor kontrol otomasi energi akustik smart building",
+                        "kw": "sensor kontrol otomasi energi akustik smart building pabrik",
                     },
                 ],
             },
@@ -396,7 +466,10 @@ FACULTIES: list[dict] = [
                 "items": [
                     {
                         "name": "Teknik Industri",
-                        "dept": "Dept. Teknik Sistem & Industri",
+                        "jenjang": "S1",
+                        "dept": "Dept. Teknik Sistem dan Industri",
+                        "mapel_snbp": "Matematika Tingkat Lanjut",
+                        "note": "",
                         "desc": '"Otak efisiensi pabrik"—mengatur alur produksi, rantai pasok (supply chain), ergonomi manusia, dan biaya agar operasional seefisien mungkin.',
                         "awam": (
                             "Campuran antara Teknik dan Manajemen Bisnis! Fokusnya bikin sistem kerja (orang, mesin, "
@@ -422,29 +495,34 @@ FACULTIES: list[dict] = [
     {
         "id": "ftspk",
         "code": "FTSPK",
+        "aliases": ["ftspk", "civplan", "f-civplan"],
         "emoji": "🏗️",
         "tagline": "Bangunan, Tata Kota & Kebumian",
         "nick": "CIVPLAN",
         "name": "Fakultas Teknik Sipil, Perencanaan, dan Kebumian",
-        "meta": "6 Dept • 6 Prodi S1",
-        "color": "#d97706",
-        "summary": "Merancang bangunan, menata kota & lingkungan, sampai memetakan bumi.",
+        "meta": "6 Dept • 7 Prodi S1",
+        "color": "#B45309",
+        "summary": "Merancang bangunan, menata kota & lingkungan, memetakan bumi, sampai pertambangan berkelanjutan.",
         "pitch": (
             "FTSPK itu urusannya tentang tempat tinggal kita di bumi. Gampangnya dibagi 3: "
-            "yang merancang & membangun, yang menata kota & lingkungannya, dan yang memetakan serta melihat isi bumi."
+            "yang merancang & membangun, yang menata kota & lingkungannya, dan yang memetakan, mengintip isi bumi, serta mengelola tambang."
         ),
         "diff": (
             "Arsitektur fokus desain & estetika bangunan → Sipil fokus kekuatan konstruksinya → "
-            "PWK menata satu kota. Geomatika di atas tanah (peta), Geofisika di bawah tanah (eksplorasi)."
+            "PWK menata satu kota. Di sisi kebumian: Geomatika = peta permukaan; Geofisika = 'USG' isi bawah tanah; "
+            "Teknik Pertambangan = proses mengambil & mengelola sumber daya mineralnya secara aman & ramah lingkungan."
         ),
-        "tags": ["bangunan", "bumi", "lingkungan"],
+        "tags": ["bangunan", "bumi", "lingkungan", "tambang"],
         "groups": [
             {
                 "title": "A. Merancang & Membangun",
                 "items": [
                     {
                         "name": "Arsitektur",
+                        "jenjang": "S1",
                         "dept": "Dept. Arsitektur",
+                        "mapel_snbp": "Matematika",
+                        "note": "",
                         "desc": "Merancang bentuk, estetika, fungsi ruang, dan kenyamanan bangunan.",
                         "awam": (
                             "Merancang bangunan—mulai dari rumah, kafe, mall, sampai gedung pencakar langit—supaya "
@@ -465,7 +543,10 @@ FACULTIES: list[dict] = [
                     },
                     {
                         "name": "Teknik Sipil",
+                        "jenjang": "S1",
                         "dept": "Dept. Teknik Sipil",
+                        "mapel_snbp": "Fisika, Matematika",
+                        "note": "",
                         "desc": "Menghitung kekuatan struktur, fondasi, jembatan, gedung, jalan, dan bendungan agar kokoh dan aman.",
                         "awam": (
                             "Kalau Arsitek bikin desainnya cantik, Teknik Sipil yang menghitung tulang-belulangnya "
@@ -490,8 +571,11 @@ FACULTIES: list[dict] = [
                 "title": "B. Menata Kota & Lingkungan",
                 "items": [
                     {
-                        "name": "Perencanaan Wilayah & Kota (PWK)",
-                        "dept": "Dept. PWK",
+                        "name": "Perencanaan Wilayah dan Kota (PWK)",
+                        "jenjang": "S1",
+                        "dept": "Dept. Perencanaan Wilayah dan Kota",
+                        "mapel_snbp": "Matematika",
+                        "note": "",
                         "desc": "Mengatur tata ruang skala besar—penempatan permukiman, industri, transportasi umum, dan ruang terbuka hijau.",
                         "awam": (
                             "Jurusan 'perancang kota' (kayak main game Cities: Skylines di dunia nyata!). Kamu mengatur "
@@ -512,7 +596,10 @@ FACULTIES: list[dict] = [
                     },
                     {
                         "name": "Teknik Lingkungan",
+                        "jenjang": "S1",
                         "dept": "Dept. Teknik Lingkungan",
+                        "mapel_snbp": "Biologi",
+                        "note": "",
                         "desc": "Mengatasi masalah air bersih, pengolahan limbah, polusi udara, dan sanitasi lingkungan.",
                         "awam": (
                             "Dokternya lingkungan hidup! Belajar merancang sistem teknis agar air kotor bisa jadi air "
@@ -534,11 +621,14 @@ FACULTIES: list[dict] = [
                 ],
             },
             {
-                "title": "C. Memetakan & Isi Bumi",
+                "title": "C. Kebumian, Pemetaan & Pertambangan",
                 "items": [
                     {
                         "name": "Teknik Geomatika",
+                        "jenjang": "S1",
                         "dept": "Dept. Teknik Geomatika",
+                        "mapel_snbp": "Matematika Tingkat Lanjut",
+                        "note": "",
                         "desc": "Memetakan permukaan bumi pakai satelit, GPS, drone, dan GIS (peta digital, batas wilayah, pemetaan lahan).",
                         "awam": (
                             "Belajar membuat peta super akurat menggunakan satelit, drone, dan laser 3D—mulai dari peta "
@@ -559,7 +649,10 @@ FACULTIES: list[dict] = [
                     },
                     {
                         "name": "Teknik Geofisika",
+                        "jenjang": "S1",
                         "dept": "Dept. Teknik Geofisika",
+                        "mapel_snbp": "Fisika",
+                        "note": "",
                         "desc": '"USG-nya bumi"—melihat bawah permukaan bumi pakai gelombang fisika untuk mencari minyak/gas, panas bumi, mineral, atau mitigasi gempa.',
                         "awam": (
                             "Belajar 'mengintip isi perut bumi' tanpa harus menggali dulu, pakai gelombang getaran dan "
@@ -578,6 +671,30 @@ FACULTIES: list[dict] = [
                         "karier": "Geophysicist (Pertamina, Chevron, Star Energy Geothermal, perusahaan tambang), Analis BMKG/PVMBG.",
                         "kw": "minyak tambang gempa bumi eksplorasi geothermal gunung",
                     },
+                    {
+                        "name": "Teknik Pertambangan",
+                        "jenjang": "S1",
+                        "dept": "Dept. Teknik Geomatika",
+                        "mapel_snbp": "Fisika",
+                        "note": "",
+                        "desc": "Merancang eksplorasi dan penambangan mineral/energi secara efisien, aman, dan berkelanjutan (green mining) dengan dukungan AI dan sistem otonom.",
+                        "awam": (
+                            "Kalau Geofisika mencari lokasi mineral di bawah tanah, Teknik Pertambangan merancang cara "
+                            "mengambilnya (seperti nikel untuk baterai EV, tembaga, atau batubara) secara aman, modern, dan memulihkan lahannya kembali."
+                        ),
+                        "analogi": (
+                            "Baterai mobil listrik dan kabel HP butuh nikel dan tembaga. Anak Teknik Pertambangan "
+                            "merancang tambang modern—bahkan pakai truk otonom dan AI—biar hasil tambang optimal tanpa merusak alam."
+                        ),
+                        "belajar": [
+                            "Metode eksplorasi, penambangan terbuka/bawah tanah, dan geoteknik batuan",
+                            "Pertambangan berkelanjutan (green mining), K3 tambang, dan reklamasi lahan",
+                            "Pemanfaatan AI, data geospasial, dan autonomous system di dunia tambang",
+                        ],
+                        "cocok": "Kamu yang suka kerja lapangan berskala besar, tertarik sektor energi & mineral strategis, serta peduli tambang ramah lingkungan.",
+                        "karier": "Mining Engineer (Freeport, Antam, Vale, Adaro), Konsultan Tambang, Mining Data Scientist, HSE Tambang.",
+                        "kw": "tambang mineral nikel batubara green mining energi bumi ai autonomous",
+                    },
                 ],
             },
         ],
@@ -585,12 +702,13 @@ FACULTIES: list[dict] = [
     {
         "id": "ftk",
         "code": "FTK",
+        "aliases": ["ftk", "martech"],
         "emoji": "⚓",
         "tagline": "Kapal, Laut & Logistik Maritim",
         "nick": "MARTECH",
         "name": "Fakultas Teknologi Kelautan",
         "meta": "4 Dept • 5 Prodi S1",
-        "color": "#0369a1",
+        "color": "#0C4A6E",
         "summary": "Semua teknologi laut: kapal, rig lepas pantai, dan logistik pelayaran.",
         "pitch": (
             "Ini salah satu ciri khas paling ikonik dari ITS! Di FTK ada 3 fokus besar: "
@@ -607,7 +725,10 @@ FACULTIES: list[dict] = [
                 "items": [
                     {
                         "name": "Teknik Perkapalan",
+                        "jenjang": "S1",
                         "dept": "Dept. Teknik Perkapalan",
+                        "mapel_snbp": "Fisika, Matematika",
+                        "note": "",
                         "desc": "Merancang badan/struktur kapal, bentuk lambung, stabilitas, dan proses galangan kapalnya.",
                         "awam": (
                             "Arsitek sekaligus perancang bodi kapal! Belajar gimana caranya besi raksasa seberat ribuan "
@@ -628,7 +749,10 @@ FACULTIES: list[dict] = [
                     },
                     {
                         "name": "Teknik Sistem Perkapalan",
+                        "jenjang": "S1",
                         "dept": "Dept. Teknik Sistem Perkapalan",
+                        "mapel_snbp": "Fisika, Matematika",
+                        "note": "Tersedia jalur Joint Degree (Gelar Ganda ITS–Wismar University, Jerman)",
                         "desc": 'Merancang "jeroan" kapal—mesin penggerak, sistem kelistrikan, perpipaan, pendingin, dan bahan bakar kapal.',
                         "awam": (
                             "Kalau Perkapalan bikin badannya, Sistem Perkapalan bikin 'organ dalamnya': mesin pendorong, "
@@ -645,7 +769,7 @@ FACULTIES: list[dict] = [
                         ],
                         "cocok": "Kamu yang suka Teknik Mesin/Elektro tapi ingin jalur lebih spesifik ke dunia maritim & energi.",
                         "karier": "Marine Engineer, Superintendent kapal, Engineer di perusahaan pelayaran/migas lepas pantai/pembangkit.",
-                        "kw": "mesin kapal marine engineering listrik pipa laut",
+                        "kw": "mesin kapal marine engineering listrik pipa laut joint degree gelar ganda jerman",
                     },
                 ],
             },
@@ -654,7 +778,10 @@ FACULTIES: list[dict] = [
                 "items": [
                     {
                         "name": "Teknik Kelautan",
+                        "jenjang": "S1",
                         "dept": "Dept. Teknik Kelautan",
+                        "mapel_snbp": "Fisika, Matematika",
+                        "note": "",
                         "desc": "Merancang bangunan di pesisir dan laut (pelabuhan, pemecah gelombang, dermaga, energi laut).",
                         "awam": (
                             "Teknik Sipil versi laut dan pantai! Merancang pelabuhan, dermaga, tembok pemecah ombak "
@@ -671,11 +798,14 @@ FACULTIES: list[dict] = [
                         ],
                         "cocok": "Kamu yang suka bangunan/konstruksi tapi tertarik dengan tantangan laut dan pesisir.",
                         "karier": "Coastal/Ocean Engineer, Pelindo, Konsultan Pelabuhan & Reklamasi, Engineer Energi Laut.",
-                        "kw": "pelabuhan pesisir dermaga ocean ombak pantai laut",
+                        "kw": "pelabuhan pesisir dermaga ocean ombak pantai laut kapal",
                     },
                     {
                         "name": "Teknik Lepas Pantai",
+                        "jenjang": "S1",
                         "dept": "Dept. Teknik Kelautan",
+                        "mapel_snbp": "Fisika, Matematika",
+                        "note": "",
                         "desc": "Spesialis struktur di tengah laut dalam—anjungan minyak/gas (offshore rig), struktur terapung, dan pipa bawah laut.",
                         "awam": (
                             "Merancang bangunan raksasa yang berdiri atau mengapung di tengah laut dalam—seperti anjungan "
@@ -692,7 +822,7 @@ FACULTIES: list[dict] = [
                         ],
                         "cocok": "Kamu yang tangguh, suka Fisika/struktur menantang, dan mengincar karier internasional di migas/energi lepas pantai.",
                         "karier": "Offshore Structural Engineer, Subsea Engineer (Pertamina Hulu, Petronas, Shell, McDermott).",
-                        "kw": "offshore rig minyak gas laut dalam pipa energi",
+                        "kw": "offshore rig minyak gas laut dalam pipa energi bangunan",
                     },
                 ],
             },
@@ -701,7 +831,10 @@ FACULTIES: list[dict] = [
                 "items": [
                     {
                         "name": "Teknik Transportasi Laut",
+                        "jenjang": "S1",
                         "dept": "Dept. Teknik Transportasi Laut",
+                        "mapel_snbp": "Matematika, Fisika",
+                        "note": "",
                         "desc": "Mengatur manajemen pelabuhan, rute pelayaran, pengiriman kargo/kontainer, dan bisnis maritim.",
                         "awam": (
                             "Belajar sisi bisnis, manajemen, dan logistik dunia laut—bagaimana mengirim jutaan kontainer "
@@ -727,12 +860,13 @@ FACULTIES: list[dict] = [
     {
         "id": "fteic",
         "code": "FTEIC",
+        "aliases": ["fteic", "ft-eic", "electics"],
         "emoji": "💻",
         "tagline": "Elektro, Robot, Software & AI",
         "nick": "ELECTICS",
         "name": "Fakultas Teknologi Elektro dan Informatika Cerdas",
         "meta": "6 Dept • 10 Prodi S1",
-        "color": "#4f46e5",
+        "color": "#4338CA",
         "summary": "Dunia listrik, robot/hardware, software, AI, keamanan siber, sampai bisnis IT.",
         "pitch": (
             "FTEIC ini fakultas dengan prodi S1 terbanyak di ITS: 6 departemen, 10 prodi! "
@@ -747,11 +881,14 @@ FACULTIES: list[dict] = [
         "tags": ["coding", "hardware", "ai", "kesehatan"],
         "groups": [
             {
-                "title": "A. Hardware, Listrik, Sinyal & Medis (4 Prodi)",
+                "title": "A. Hardware, Listrik, Sinyal & Medis",
                 "items": [
                     {
                         "name": "Teknik Elektro",
+                        "jenjang": "S1",
                         "dept": "Dept. Teknik Elektro",
+                        "mapel_snbp": "Matematika, Fisika",
+                        "note": "",
                         "desc": "Induknya kelistrikan—belajar arus kuat (pembangkit/jaringan listrik), elektronika, robotika, hingga sistem kontrol.",
                         "awam": (
                             "Bukan cuma pasang kabel rumah! Teknik Elektro belajar dari skala raksasa (pembangkit & "
@@ -772,7 +909,10 @@ FACULTIES: list[dict] = [
                     },
                     {
                         "name": "Teknik Telekomunikasi",
+                        "jenjang": "S1",
                         "dept": "Dept. Teknik Elektro",
+                        "mapel_snbp": "Matematika, Fisika",
+                        "note": "",
                         "desc": "Fokus di teknologi komunikasi nirkabel, sinyal, antena, 5G/6G, satelit, dan jaringan telekomunikasi.",
                         "awam": (
                             "Belajar gimana suara, video, dan internet bisa terbang lewat udara (sinyal 5G, WiFi, satelit) "
@@ -793,7 +933,10 @@ FACULTIES: list[dict] = [
                     },
                     {
                         "name": "Teknik Komputer",
+                        "jenjang": "S1",
                         "dept": "Dept. Teknik Komputer",
+                        "mapel_snbp": "Matematika Tingkat Lanjut",
+                        "note": "",
                         "desc": "Jembatan hardware dan software—bikin embedded system, mikrokontroler, IoT, robotika, dan arsitektur komputer.",
                         "awam": (
                             "Gabungan Teknik Elektro (alat fisik) dan Informatika (coding)! Fokus bikin perangkat pintar "
@@ -814,7 +957,10 @@ FACULTIES: list[dict] = [
                     },
                     {
                         "name": "Teknik Biomedik",
+                        "jenjang": "S1",
                         "dept": "Dept. Teknik Biomedik",
+                        "mapel_snbp": "Fisika, Biologi",
+                        "note": "",
                         "desc": "Merancang alat kesehatan berbasis elektronika & komputasi (EKG, tangan bionik/prostetik, alat pencitraan medis, sensor kesehatan).",
                         "awam": (
                             "Insinyur di balik alat-alat canggih rumah sakit! Kamu merancang perangkat medis seperti "
@@ -836,11 +982,14 @@ FACULTIES: list[dict] = [
                 ],
             },
             {
-                "title": "B. Software, AI, Data & Bisnis IT (6 Prodi)",
+                "title": "B. Software, AI, Data & Bisnis IT",
                 "items": [
                     {
                         "name": "Teknik Informatika",
+                        "jenjang": "S1",
                         "dept": "Dept. Teknik Informatika",
+                        "mapel_snbp": "Matematika Tingkat Lanjut",
+                        "note": "",
                         "desc": "Ilmu komputer inti—algoritma, pemrograman, jaringan, keamanan siber, hingga pengembangan aplikasi/sistem kompleks.",
                         "awam": (
                             "Jurusan 'inti dunia pemrograman & ilmu komputer'. Kamu belajar cara berpikir seperti komputer, "
@@ -861,7 +1010,10 @@ FACULTIES: list[dict] = [
                     },
                     {
                         "name": "Rekayasa Perangkat Lunak (RPL)",
+                        "jenjang": "S1",
                         "dept": "Dept. Teknik Informatika",
+                        "mapel_snbp": "Matematika Tingkat Lanjut",
+                        "note": "",
                         "desc": "Spesifik ke proses merancang, membangun, menguji, dan mengelola produk software/aplikasi skala besar secara sistematis.",
                         "awam": (
                             "Versi lebih fokus dari Informatika yang khusus mencetak 'arsitek & pembangun aplikasi profesional'—"
@@ -882,7 +1034,10 @@ FACULTIES: list[dict] = [
                     },
                     {
                         "name": "Rekayasa Kecerdasan Artifisial (RKA)",
+                        "jenjang": "S1",
                         "dept": "Dept. Teknik Informatika",
+                        "mapel_snbp": "Matematika Tingkat Lanjut",
+                        "note": "",
                         "desc": "Fokus mendalami AI, machine learning, deep learning, computer vision, dan pembuatan sistem cerdas.",
                         "awam": (
                             "Jurusan khusus untuk mencetak pencipta AI (Kecerdasan Buatan)—mengajari komputer agar bisa "
@@ -899,11 +1054,14 @@ FACULTIES: list[dict] = [
                         ],
                         "cocok": "Kamu yang terpesona sama perkembangan AI, kuat di logika/Matematika, dan pengen jadi pionir teknologi masa depan.",
                         "karier": "AI Engineer, Machine Learning Scientist, Computer Vision Engineer, NLP Specialist.",
-                        "kw": "ai kecerdasan buatan machine learning coding chatgpt",
+                        "kw": "ai kecerdasan buatan machine learning coding chatgpt rka",
                     },
                     {
                         "name": "Sistem Informasi",
+                        "jenjang": "S1",
                         "dept": "Dept. Sistem Informasi",
+                        "mapel_snbp": "Matematika Tingkat Lanjut, Bahasa Inggris",
+                        "note": "",
                         "desc": "Jembatan antara IT dan Bisnis—menganalisis kebutuhan perusahaan, manajemen proyek IT, analisis data bisnis, dan sistem ERP.",
                         "awam": (
                             "50% IT + 50% Bisnis! Kamu jadi 'penerjemah' antara bos perusahaan yang butuh solusi bisnis "
@@ -924,7 +1082,10 @@ FACULTIES: list[dict] = [
                     },
                     {
                         "name": "Inovasi Digital",
+                        "jenjang": "S1",
                         "dept": "Dept. Sistem Informasi",
+                        "mapel_snbp": "Matematika Tingkat Lanjut, Bahasa Inggris",
+                        "note": "",
                         "desc": "Fokus menciptakan produk dan layanan digital baru berbasis teknologi, startup, dan transformasi digital bisnis.",
                         "awam": (
                             "Jurusan untuk calon kreator produk digital & pendiri startup! Belajar memadukan teknologi, "
@@ -945,7 +1106,10 @@ FACULTIES: list[dict] = [
                     },
                     {
                         "name": "Teknologi Informasi",
+                        "jenjang": "S1",
                         "dept": "Dept. Teknologi Informasi",
+                        "mapel_snbp": "Matematika Tingkat Lanjut",
+                        "note": "",
                         "desc": "Fokus ke infrastruktur IT, cloud computing, keamanan siber (cybersecurity), integrasi sistem, dan smart city/IoT.",
                         "awam": (
                             "Penjaga benteng & infrastruktur dunia digital! Fokus bikin jaringan internet, server cloud, "
@@ -970,20 +1134,21 @@ FACULTIES: list[dict] = [
     },
     {
         "id": "fdkbd",
-        "code": "F-DKBD",
+        "code": "FDKBD",
+        "aliases": ["fdkbd", "f-dkbd", "creabiz"],
         "emoji": "🎨",
         "tagline": "Desain Kreatif, Bisnis & Komunikasi",
         "nick": "CREABIZ",
         "name": "Fakultas Desain Kreatif dan Bisnis Digital",
         "meta": "6 Dept • 7 Prodi S1",
-        "color": "#db2777",
+        "color": "#BE185D",
         "summary": "Gabungan kreativitas desain, bisnis digital, komunikasi, dan sosial.",
         "pitch": (
-            "Jangan salah, ITS nggak cuma soal mesin dan ngoding! Di F-DKBD ada sisi kreatif, bisnis, dan sosialnya. "
+            "Jangan salah, ITS nggak cuma soal mesin dan ngoding! Di FDKBD ada sisi kreatif, bisnis, dan sosialnya. "
             "Kita bagi 3: Desain Kreatif, Bisnis & Digital, serta Sosial & Komunikasi."
         ),
         "diff": (
-            "Desain Produk bikin benda fisiknya → Desain Interior menata ruang dalamnya → "
+            "Desain Produk Industri bikin benda fisiknya → Desain Interior menata ruang dalamnya → "
             "DKV bikin visual/branding/UI-UX-nya. Manajemen Bisnis lebih umum → "
             "Bisnis Digital fokus model bisnis online/e-commerce/fintech."
         ),
@@ -993,8 +1158,11 @@ FACULTIES: list[dict] = [
                 "title": "A. Desain Kreatif",
                 "items": [
                     {
-                        "name": "Desain Produk",
+                        "name": "Desain Produk Industri",
+                        "jenjang": "S1",
                         "dept": "Dept. Desain Produk Industri",
+                        "mapel_snbp": "Matematika, Bahasa Indonesia",
+                        "note": "Wajib Portofolio Desain (SNBP/SNBT)",
                         "desc": "Merancang bentuk, fungsi, dan kenyamanan produk fisik (kendaraan, gadget, furnitur, alat rumah tangga).",
                         "awam": (
                             "Merancang bentuk dan fungsi benda-benda fisik di sekitar kita—mulai dari botol minum, kursi "
@@ -1011,11 +1179,14 @@ FACULTIES: list[dict] = [
                         ],
                         "cocok": "Kamu yang kreatif, suka gambar/bikin prakarya 3D, dan sering kepikiran 'kok benda ini nggak dibuat begini aja ya?'",
                         "karier": "Industrial/Product Designer (otomotif, furnitur, gadget), 3D Modeler, Brand & Packaging Designer.",
-                        "kw": "desain industri produk kreatif gambar 3d",
+                        "kw": "desain industri produk kreatif gambar 3d despro portofolio",
                     },
                     {
                         "name": "Desain Interior",
+                        "jenjang": "S1",
                         "dept": "Dept. Desain Interior",
+                        "mapel_snbp": "Matematika, Bahasa Indonesia",
+                        "note": "Wajib Portofolio Desain (SNBP/SNBT)",
                         "desc": "Menata ruang bagian dalam (rumah, kafe, kantor, pameran) agar fungsional, estetik, dan nyaman.",
                         "awam": (
                             "Kalau Arsitek merancang bangunannya dari luar, Desain Interior merancang 'isi dalam ruangannya'—"
@@ -1032,11 +1203,14 @@ FACULTIES: list[dict] = [
                         ],
                         "cocok": "Kamu yang peka sama estetika ruangan, suka menata kamar/dekorasi, dan menikmati visualisasi 3D.",
                         "karier": "Interior Designer, Furniture Designer, Exhibition/Stage Designer, Konsultan Desain Ruang.",
-                        "kw": "ruangan rumah kafe dekorasi estetik desain",
+                        "kw": "ruangan rumah kafe dekorasi estetik desain portofolio",
                     },
                     {
                         "name": "Desain Komunikasi Visual (DKV)",
-                        "dept": "Dept. DKV",
+                        "jenjang": "S1",
+                        "dept": "Dept. Desain Komunikasi Visual",
+                        "mapel_snbp": "Matematika, Bahasa Indonesia",
+                        "note": "Wajib Portofolio Desain (SNBP/SNBT)",
                         "desc": "Menyampaikan pesan lewat visual—desain grafis, branding, ilustrasi, animasi, UI/UX, film pendek, dan periklanan.",
                         "awam": (
                             "Belajar bercerita dan menyampaikan pesan lewat visual yang menarik—mulai dari logo brand, "
@@ -1053,7 +1227,7 @@ FACULTIES: list[dict] = [
                         ],
                         "cocok": "Kamu yang hobi gambar, edit video/foto, desain poster, atau tertarik dunia kreatif, animasi, dan UI/UX.",
                         "karier": "Graphic Designer, UI/UX Designer, Creative Director, Animator, Brand Designer, Content Creator.",
-                        "kw": "grafis animasi film ui ux branding iklan desain gambar",
+                        "kw": "dkv grafis animasi film ui ux branding iklan desain gambar portofolio",
                     },
                 ],
             },
@@ -1062,7 +1236,10 @@ FACULTIES: list[dict] = [
                 "items": [
                     {
                         "name": "Manajemen Bisnis",
+                        "jenjang": "S1",
                         "dept": "Dept. Manajemen Bisnis",
+                        "mapel_snbp": "Matematika",
+                        "note": "",
                         "desc": "Belajar mengelola perusahaan berbasis teknologi—pemasaran, keuangan, SDM, operasi, dan kewirausahaan.",
                         "awam": (
                             "Belajar cara membangun dan menjalankan perusahaan supaya terus tumbuh dan untung—mulai dari "
@@ -1083,7 +1260,10 @@ FACULTIES: list[dict] = [
                     },
                     {
                         "name": "Bisnis Digital",
+                        "jenjang": "S1",
                         "dept": "Dept. Manajemen Bisnis",
+                        "mapel_snbp": "Matematika",
+                        "note": "",
                         "desc": "Fokus merancang dan menjalankan model bisnis di era digital (e-commerce, digital marketing, fintech, analitik bisnis).",
                         "awam": (
                             "Versi modern dari jurusan Bisnis yang fokus di dunia online: jualan di e-commerce, strategi "
@@ -1109,7 +1289,10 @@ FACULTIES: list[dict] = [
                 "items": [
                     {
                         "name": "Studi Pembangunan",
+                        "jenjang": "S1",
                         "dept": "Dept. Studi Pembangunan",
+                        "mapel_snbp": "Matematika",
+                        "note": "",
                         "desc": "Mempelajari ekonomi, kebijakan publik, sosial kemasyarakatan, dan strategi pembangunan berkelanjutan.",
                         "awam": (
                             "Belajar gimana caranya bikin masyarakat dan daerah jadi lebih maju, sejahtera, dan adil—"
@@ -1130,7 +1313,10 @@ FACULTIES: list[dict] = [
                     },
                     {
                         "name": "Sains Komunikasi",
+                        "jenjang": "S1",
                         "dept": "Dept. Sains Komunikasi",
+                        "mapel_snbp": "Matematika, Bahasa Indonesia",
+                        "note": "",
                         "desc": "Mempelajari komunikasi massa, media digital, public relations, dan strategi komunikasi berbasis data & teknologi.",
                         "awam": (
                             "Bukan cuma jago ngomong di depan kamera! Di ITS, Ilmu Komunikasi dipadukan dengan data & "
@@ -1156,12 +1342,13 @@ FACULTIES: list[dict] = [
     {
         "id": "fkk",
         "code": "FKK",
+        "aliases": ["fkk", "kedokteran", "kesehatan"],
         "emoji": "🩺",
         "tagline": "Kedokteran & Teknologi Medis",
         "nick": "KEDOKTERAN & KESEHATAN",
         "name": "Fakultas Kedokteran dan Kesehatan",
-        "meta": "2 Prodi S1 (+ Profesi Dokter)",
-        "color": "#059669",
+        "meta": "2 Dept • 2 Prodi S1 (+ Profesi Dokter)",
+        "color": "#047857",
         "summary": "Mencetak dokter modern berbasis teknologi dan ahli teknologi medis.",
         "pitch": (
             "Yes, ITS sekarang punya Fakultas Kedokteran! Ciri khasnya adalah kedokteran yang dekat dengan teknologi. "
@@ -1178,7 +1365,10 @@ FACULTIES: list[dict] = [
                 "items": [
                     {
                         "name": "Kedokteran (+ Profesi Dokter)",
-                        "dept": "FKK",
+                        "jenjang": "S1",
+                        "dept": "Dept. Kedokteran",
+                        "mapel_snbp": "Biologi, Kimia",
+                        "note": "Lanjut Pendidikan Profesi Dokter (dr.)",
                         "desc": "Pendidikan untuk menjadi dokter umum dengan keunggulan penguasaan teknologi kesehatan dan kedokteran maritim/modern.",
                         "awam": (
                             "Jalur resmi untuk menjadi Dokter Umum (gelar dr.)—belajar anatomi tubuh, penyakit, obat, "
@@ -1204,7 +1394,10 @@ FACULTIES: list[dict] = [
                 "items": [
                     {
                         "name": "Teknologi Kedokteran",
-                        "dept": "FKK",
+                        "jenjang": "S1",
+                        "dept": "Dept. Teknologi Kedokteran",
+                        "mapel_snbp": "Fisika",
+                        "note": "",
                         "desc": "Belajar penerapan teknologi canggih di bidang medis (diagnostik, telemedicine, data klinis, dan rekayasa teknologi layanan kesehatan).",
                         "awam": (
                             "Jurusan masa depan buat kamu yang suka dunia kedokteran DAN teknologi, tapi tidak berniat "
@@ -1221,7 +1414,7 @@ FACULTIES: list[dict] = [
                         ],
                         "cocok": "Kamu yang tertarik banget sama dunia medis/kesehatan tapi lebih suka bekerja di sisi teknologi & inovasi.",
                         "karier": "Health-Tech Specialist, Clinical Data Analyst, Spesialis Teknologi Diagnostik, Konsultan Teknologi RS.",
-                        "kw": "medis kesehatan diagnostik telemedicine teknologi dokter",
+                        "kw": "medis kesehatan diagnostik telemedicine teknologi dokter medtech",
                     },
                 ],
             },
@@ -1230,12 +1423,13 @@ FACULTIES: list[dict] = [
     {
         "id": "fv",
         "code": "FV",
+        "aliases": ["fv", "vokasi", "vocations", "d4"],
         "emoji": "🛠️",
         "tagline": "Vokasi D4 • Dominan Praktik",
         "nick": "VOCATIONS (D4)",
         "name": "Fakultas Vokasi",
         "meta": "6 Dept • 9 Prodi D4 (Sarjana Terapan)",
-        "color": "#7c3aed",
+        "color": "#6D28D9",
         "summary": "Sarjana Terapan (D4 — setara S1) dengan 60–70% praktik & siap kerja industri.",
         "pitch": (
             "Kalau kalian lebih suka langsung praktik (60–70% praktik di lab/bengkel) dan mau lulus jadi "
@@ -1253,7 +1447,10 @@ FACULTIES: list[dict] = [
                 "items": [
                     {
                         "name": "D4 Teknik Sipil",
+                        "jenjang": "D4",
                         "dept": "Dept. Teknik Infrastruktur Sipil",
+                        "mapel_snbp": "Matematika, Fisika/IPA",
+                        "note": "Dikenal juga sebagai TRPPBS (Pengelolaan & Pemeliharaan Bangunan Sipil)",
                         "desc": "Praktik langsung pelaksanaan dan pengawasan proyek konstruksi bangunan dan jalan.",
                         "awam": (
                             "Versi 'langsung turun lapangan' dari Teknik Sipil! Lebih banyak praktik menguji beton, "
@@ -1270,11 +1467,14 @@ FACULTIES: list[dict] = [
                         ],
                         "cocok": "Kamu yang nggak betah duduk dengar teori doang, pengen langsung praktik proyek bangunan dan siap kerja.",
                         "karier": "Site Engineer, Pelaksana/Pengawas Proyek Konstruksi (BUMN Karya & swasta), Quantity Surveyor.",
-                        "kw": "vokasi konstruksi gedung jalan proyek bangunan d4",
+                        "kw": "vokasi konstruksi gedung jalan proyek bangunan d4 trppbs pengelolaan pemeliharaan bangunan sipil",
                     },
                     {
-                        "name": "D4 Tek. Rekayasa Konstruksi Bangunan Air",
+                        "name": "D4 Teknologi Rekayasa Konstruksi Bangunan Air",
+                        "jenjang": "D4",
                         "dept": "Dept. Teknik Infrastruktur Sipil",
+                        "mapel_snbp": "Matematika, Fisika/IPA",
+                        "note": "",
                         "desc": "Spesialis konstruksi bangunan air (bendungan, irigasi, drainase, pelabuhan).",
                         "awam": (
                             "Teknik Sipil versi praktik yang khusus menangani proyek berhubungan dengan air—seperti "
@@ -1291,7 +1491,7 @@ FACULTIES: list[dict] = [
                         ],
                         "cocok": "Kamu yang suka kerja lapangan di alam terbuka dan ingin spesialisasi proyek infrastruktur air yang dicari pemerintah/BUMN.",
                         "karier": "Engineer Proyek Bendungan/Irigasi (Kementerian PUPR, BUMN Karya), Konsultan Sumber Daya Air.",
-                        "kw": "vokasi bendungan air irigasi banjir bangunan d4",
+                        "kw": "vokasi bendungan air irigasi banjir bangunan d4 trkba",
                     },
                 ],
             },
@@ -1299,8 +1499,11 @@ FACULTIES: list[dict] = [
                 "title": "B. Industri, Energi & Otomasi",
                 "items": [
                     {
-                        "name": "D4 Tek. Rekayasa Manufaktur",
+                        "name": "D4 Teknologi Rekayasa Manufaktur",
+                        "jenjang": "D4",
                         "dept": "Dept. Teknik Mesin Industri",
+                        "mapel_snbp": "Matematika, Fisika/IPA",
+                        "note": "",
                         "desc": "Praktik produksi komponen mesin, CNC, CAD/CAM, dan perawatan mesin industri.",
                         "awam": (
                             "Langsung praktik bikin komponen mesin pakai mesin canggih pabrik seperti CNC (mesin bubut/potong "
@@ -1317,11 +1520,14 @@ FACULTIES: list[dict] = [
                         ],
                         "cocok": "Kamu yang suka bengkel/praktik bikin benda fisik presisi, lulusan SMA maupun SMK teknik cocok banget.",
                         "karier": "Manufacturing Engineer, CNC Programmer, Production Supervisor (otomotif, alat berat, pabrik komponen).",
-                        "kw": "vokasi mesin cnc pabrik manufaktur bengkel d4",
+                        "kw": "vokasi mesin cnc pabrik manufaktur bengkel d4 trm",
                     },
                     {
-                        "name": "D4 Tek. Rekayasa Konversi Energi",
+                        "name": "D4 Teknologi Rekayasa Konversi Energi",
+                        "jenjang": "D4",
                         "dept": "Dept. Teknik Mesin Industri",
+                        "mapel_snbp": "Matematika, Fisika/IPA",
+                        "note": "",
                         "desc": "Praktik operasional & perawatan sistem pembangkit listrik, pendingin industri, dan energi terbarukan.",
                         "awam": (
                             "Belajar praktik langsung mengoperasikan dan merawat mesin penghasil energi—mulai dari "
@@ -1338,11 +1544,14 @@ FACULTIES: list[dict] = [
                         ],
                         "cocok": "Kamu yang tertarik dunia mesin & energi (pembangkit listrik, panel surya, migas) lewat jalur praktik langsung.",
                         "karier": "Power Plant Engineer (PLN/pembangkit swasta), HVAC/Utility Engineer, Energy Technician di pabrik & hotel/mall.",
-                        "kw": "vokasi energi listrik pembangkit ac pabrik d4",
+                        "kw": "vokasi energi listrik pembangkit ac pabrik d4 trke",
                     },
                     {
-                        "name": "D4 Tek. Rekayasa Otomasi",
+                        "name": "D4 Teknologi Rekayasa Otomasi",
+                        "jenjang": "D4",
                         "dept": "Dept. Teknik Elektro Otomasi",
+                        "mapel_snbp": "Matematika, Fisika/IPA",
+                        "note": "",
                         "desc": "Praktik membuat dan mengoperasikan sistem otomasi pabrik (PLC, robot industri, SCADA).",
                         "awam": (
                             "Belajar praktik bikin pabrik jalan otomatis tanpa banyak tenaga manual—memprogram lengan "
@@ -1359,11 +1568,14 @@ FACULTIES: list[dict] = [
                         ],
                         "cocok": "Kamu yang suka robot, kelistrikan, dan pengen punya skill industri 4.0 yang sangat dicari pabrik modern.",
                         "karier": "Automation Engineer, PLC Programmer, Robotics Technician, Control Engineer di manufaktur & FMCG.",
-                        "kw": "vokasi robot plc otomasi elektro pabrik d4",
+                        "kw": "vokasi robot plc otomasi elektro pabrik d4 tro",
                     },
                     {
-                        "name": "D4 Tek. Rekayasa Kimia Industri",
+                        "name": "D4 Teknologi Rekayasa Kimia Industri",
+                        "jenjang": "D4",
                         "dept": "Dept. Teknik Kimia Industri",
+                        "mapel_snbp": "Fisika/IPA, Kimia",
+                        "note": "",
                         "desc": "Praktik pengoperasian alat proses kimia pabrik, kontrol kualitas bahan, dan pengolahan limbah industri.",
                         "awam": (
                             "Versi praktik dari Teknik Kimia! Fokus melatih skill mengoperasikan alat produksi kimia, "
@@ -1380,11 +1592,14 @@ FACULTIES: list[dict] = [
                         ],
                         "cocok": "Kamu yang suka Kimia dan pengen cepat siap kerja di pabrik petrokimia, kosmetik, pangan, atau farmasi.",
                         "karier": "Production/Process Supervisor, QC/QA Analyst, Utility/Water Treatment Engineer di pabrik besar.",
-                        "kw": "vokasi kimia pabrik qc proses d4",
+                        "kw": "vokasi kimia pabrik qc proses d4 trki",
                     },
                     {
-                        "name": "D4 Tek. Rekayasa Instrumentasi",
+                        "name": "D4 Teknologi Rekayasa Instrumentasi",
+                        "jenjang": "D4",
                         "dept": "Dept. Teknik Instrumentasi",
+                        "mapel_snbp": "Matematika, Fisika/IPA",
+                        "note": "",
                         "desc": "Praktik instalasi, kalibrasi, dan perawatan alat ukur/sensor industri.",
                         "awam": (
                             "Spesialis 'indera perasa' di pabrik! Belajar memasang, menyetel (kalibrasi), dan merawat "
@@ -1401,7 +1616,7 @@ FACULTIES: list[dict] = [
                         ],
                         "cocok": "Kamu yang teliti, suka utak-atik alat elektronik/sensor, dan mengincar karier di migas, tambang, atau pabrik.",
                         "karier": "Instrumentation Engineer/Technician (migas, petrokimia, pembangkit), Calibration Specialist.",
-                        "kw": "vokasi sensor alat ukur kalibrasi pabrik d4",
+                        "kw": "vokasi sensor alat ukur kalibrasi pabrik d4 tri",
                     },
                 ],
             },
@@ -1410,7 +1625,10 @@ FACULTIES: list[dict] = [
                 "items": [
                     {
                         "name": "D4 Statistika Bisnis",
+                        "jenjang": "D4",
                         "dept": "Dept. Statistika Bisnis",
+                        "mapel_snbp": "Matematika",
+                        "note": "",
                         "desc": "Praktik analisis data untuk riset pasar, survei, perbankan, dan pengambilan keputusan bisnis.",
                         "awam": (
                             "Versi praktik dari Statistika yang langsung diarahkan ke dunia bisnis! Lebih banyak praktik "
@@ -1431,7 +1649,10 @@ FACULTIES: list[dict] = [
                     },
                     {
                         "name": "D4 Analitika Logistik Terapan",
+                        "jenjang": "D4",
                         "dept": "Dept. Statistika Bisnis",
+                        "mapel_snbp": "Matematika",
+                        "note": "",
                         "desc": "Praktik pengelolaan data rantai pasok, pergudangan, distribusi, dan pengiriman barang berbasis analitik.",
                         "awam": (
                             "Menggabungkan ilmu data dengan dunia pengiriman barang & gudang! Kamu belajar mengatur "
